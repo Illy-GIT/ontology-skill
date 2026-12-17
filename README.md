@@ -7,6 +7,7 @@
 ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-d97757)
 ![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-blue)
 ![Works with Graphify](https://img.shields.io/badge/works%20with-Graphify-2ea44f)
+![MIT license](https://img.shields.io/badge/license-MIT-lightgrey)
 
 [Install](#install) · [Use](#use) · [What you get](#what-you-get) · [Technical README](docs/TECHNICAL.md) · [Security](SECURITY.md)
 
@@ -90,6 +91,12 @@ It is one Markdown file with no executable code. On your machine, Claude reads t
 - [CHANGELOG.md](CHANGELOG.md): what changed in each version.
 - [SECURITY.md](SECURITY.md): how to report a problem, and what the skill does on your machine.
 
+## License
+
+[MIT](LICENSE). Use it, change it, share it; keep the license notice.
+
+## Layout
+
 ```
 ontology-skill/
   SKILL.md         the skill
@@ -98,4 +105,5 @@ docs/
 README.md
 SECURITY.md
 CHANGELOG.md
+LICENSE
 ```
