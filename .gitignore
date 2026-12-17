@@ -1,0 +1,15 @@
+# Secrets and local settings
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
+
+# Graphify output from trying the skill in this folder
+graphify-out/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
