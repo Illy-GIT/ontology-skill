@@ -5,7 +5,7 @@
 **A Claude Code skill that interviews you before you write any code, then writes the map your coding agent works from.**
 
 ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-d97757)
-![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-blue)
+![Version 0.1.1](https://img.shields.io/badge/version-0.1.1-blue)
 ![Works with Graphify](https://img.shields.io/badge/works%20with-Graphify-2ea44f)
 ![MIT license](https://img.shields.io/badge/license-MIT-lightgrey)
 
@@ -59,7 +59,7 @@ Open Claude Code in a new or empty repo and run:
 /ontology-skill
 ```
 
-Tell it what you are building. Expect a long interview: it asks one question per message, offers options with a recommendation, and asks again when an answer is vague. It writes nothing until you sign off on the full draft.
+Tell it what you are building, then pick a full run or quick mode. Quick mode skips domain links, naming and build notes, which you can fill in later. A full run is a long interview: it asks one question per message, offers options with a recommendation, and asks again when an answer is vague. It writes nothing until you sign off on the full draft.
 
 Run it again in the same repo when the architecture changes. It finds the existing `ONTOLOGY.md` and asks only about the change.
 
@@ -72,7 +72,7 @@ Run it again in the same repo when the architecture changes. It finds the existi
 
 ## Graphify
 
-[Graphify](https://github.com/Graphify-Labs/graphify) turns a codebase into a knowledge graph an agent can query. This skill is written to sit beside it: the ontology reuses Graphify's relationship names where they exist and keeps names identical between spec and code. Graphify is optional. The skill asks before installing or running it.
+[Graphify](https://github.com/Graphify-Labs/graphify) turns a codebase into a knowledge graph an agent can query. This skill is written to sit beside it: the ontology reuses Graphify's relationship names where they exist and keeps names identical between spec and code. Graphify is optional. The skill asks before installing or running it. Its PyPI package is `graphifyy` (double y); the command is `graphify`.
 
 ## What this skill touches
 
@@ -80,7 +80,7 @@ It is one Markdown file with no executable code. On your machine, Claude reads t
 
 ## Status and limits
 
-- **Version 0.1.0, first release.** The interview has not yet been tried across a range of real projects. Expect rough edges and [open an issue](https://github.com/Illy-GIT/ontology-skill/issues) when you find one.
+- **Version 0.1.1, early release.** The interview has not yet been tried across a range of real projects. Expect rough edges and [open an issue](https://github.com/Illy-GIT/ontology-skill/issues) when you find one.
 - **Built for new codebases.** On an existing codebase it reads what is there first, but that path is untested.
 - **Written for Claude Code.** The `CLAUDE.md` rule is plain enough to copy into another tool's rules file, but only Claude Code is supported.
 - **Graphify details come from its README as of December 2026.** Commands change between versions, so the skill tells the agent to trust the installed version's `--help`.

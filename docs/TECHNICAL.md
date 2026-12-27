@@ -41,11 +41,16 @@ This page is for people who want to review, adapt or extend the skill. The skill
 ```mermaid
 flowchart TD
   S[Skill starts] --> Q{ONTOLOGY.md<br/>in repo root?}
-  Q -- No --> F[Full run:<br/>all ten stages]
+  Q -- No --> C{Full or quick?}
+  C -- Full --> F[Full run:<br/>all ten stages]
+  C -- Quick --> K[Quick mode:<br/>stages 1-5, 7, 10]
+  K --> O
   Q -- Yes --> A[Amendment run:<br/>interview on the change only]
   F --> O[Write spec, scaffolding, rule]
   A --> U[Update spec, area map,<br/>scaffolding, change log]
 ```
+
+Quick mode marks Domain links, Naming and layout, and Build notes as `Deferred`. An amendment run offers to fill them in.
 
 ## 3. The interview
 
@@ -75,7 +80,7 @@ flowchart TD
 | 7 | Rules | Forbidden dependencies, layering |
 | 8 | Naming and layout | Conventions shared by spec and code |
 | 9 | Build approach | Build order, deferrals, placeholders |
-| 10 | Read-back and sign-off | Full draft shown; open list emptied; approval |
+| 10 | Read-back and sign-off | Full draft and validation summary shown; open list emptied; approval |
 
 ## 4. Vocabulary
 
@@ -165,9 +170,11 @@ The skill instructs the agent to confirm all of these. They are instructions to 
 - Every area in the map has a table row and at least one node.
 - No open questions remain.
 
+Before sign-off the agent shows a validation summary: node and relationship counts, orphaned nodes, references to missing IDs and entities without domain links. Dates are written as YYYY-MM-DD.
+
 ## 6. Scaffolding
 
-For each row in Nodes, the agent creates the folder in `Path` and one placeholder file suited to the stack. The file holds a header comment and nothing else:
+For each row in Nodes, the agent creates the folder in `Path` and, if it has no code yet, one placeholder file suited to the stack. The file holds a header comment and nothing else:
 
 ```
 # NOTE: ontology node mod-orders (Module, area: Orders). Owns Order creation and status. See ONTOLOGY.md.
@@ -191,7 +198,7 @@ The exact text is in [`SKILL.md`](../ontology-skill/SKILL.md). The wording avoid
 
 ## 8. Graphify alignment
 
-The facts about Graphify below come from the [Graphify README](https://github.com/Graphify-Labs/graphify) as read in December 2026. They have not been verified against a running install as part of this project.
+The facts about Graphify below come from the [Graphify README](https://github.com/Graphify-Labs/graphify) as read in December 2026. They have not been verified by building a graph as part of this project.
 
 | Point of contact | What the skill does |
 |---|---|
@@ -204,6 +211,8 @@ The facts about Graphify below come from the [Graphify README](https://github.co
 | Refresh | After an approved change, the rule calls for `graphify update .`. |
 
 A mismatch between Graphify's communities and the ontology's areas is useful: it means either the names differ or the code has drifted from the spec.
+
+The install is pinned to `graphifyy==0.9.134` (double y; other `graphify*` packages are not affiliated). Its command list was checked against `graphify --help`; no graph was built.
 
 The skill does not install Graphify, install hooks or build a graph without the user's agreement, and it defers to `graphify --help` in the installed version because commands change.
 
@@ -223,6 +232,7 @@ When you change what the skill asks or writes, add an entry to [`CHANGELOG.md`](
 
 - **No automated validation.** The checks in section 5 are carried out by the agent following instructions. Nothing parses `ONTOLOGY.md`.
 - **Enforcement is by instruction.** The `CLAUDE.md` rule is followed by the agent, not enforced by a hook. Graphify's strict mode can add hook-level enforcement of graph use, separately.
-- **Tested lightly.** As of 0.1.0 the interview has not been tried across a range of real projects, and the existing-codebase path is untested.
+- **Tested lightly.** As of 0.1.1 the interview has not been tried across a range of real projects, and the existing-codebase path is untested.
 - **Mermaid area maps get crowded.** Past roughly eight areas or a few dozen nodes, the diagram is hard to read. The skill tells the agent to drop node-level arrows first.
+- **Graphify community naming.** In 0.9.134, `graphify label` has a configured LLM backend choose the names, and its help shows no option to supply them. Matching communities to area titles may not work through that command.
 - **Graphify label display.** How community labels appear on the `graph.html` canvas has not been confirmed. The area map in `ONTOLOGY.md` is the view the skill guarantees.

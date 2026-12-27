@@ -19,8 +19,15 @@ Two readers matter. The detailed tables are for agents. The area map and area na
 
 ## Which mode
 
-- No `ONTOLOGY.md` in the repo: **full run**. Do everything below.
-- `ONTOLOGY.md` exists: **amendment run**. Read it, ask what is changing, interview only on the change, then update the spec, area map, scaffolding and change log. Do not re-ask settled questions.
+- No `ONTOLOGY.md` in the repo: **new run**. Your first question is which the user wants: a **full run** (all ten stages) or **quick mode** (stages 1 to 5, 7 and 10).
+- `ONTOLOGY.md` exists: **amendment run**. Read it, ask what is changing, interview only on the change, then update the spec, area map, scaffolding and change log. Do not re-ask settled questions. If any section is marked Deferred, say so and offer to fill it in.
+
+### Quick mode
+
+- Run stages 1 to 5, then 7, then 10. Rules stay in because they record what must never happen.
+- Skip stages 6, 8 and 9. In Domain links, Naming and layout, and Build notes, write only `Deferred (quick mode, YYYY-MM-DD)`, using today's date.
+- Names and paths are still settled in stage 3.
+- Deferred means unknown. Do not fill a deferred section with guesses.
 
 ## Interview rules
 
@@ -48,7 +55,7 @@ Work through these in order. Each stage is as many questions as it takes.
 7. **Rules.** What must never happen (for example, UI never talks to the data store directly), layering, what is allowed to depend on what.
 8. **Naming and layout.** Naming conventions for folders, files and identifiers, so the spec and the code use the same words.
 9. **How the user wants it built.** Anything about implementation approach that affects structure: build order, what is deferred, what is a placeholder for now.
-10. **Read-back and sign-off.** Present the full draft ontology in the conversation, area map first. List anything still open and resolve each item by asking. Only when the open list is empty, ask for sign-off.
+10. **Read-back and sign-off.** Present the full draft ontology in the conversation, area map first. Show the validation summary (below). List anything still open and resolve each item by asking. Only when the open list is empty, ask for sign-off.
 
 ## Vocabulary
 
@@ -98,12 +105,12 @@ Every relationship has a direction: `From verb To`.
 
 ## ONTOLOGY.md template
 
-Write the file with exactly these sections. Fill every field; if a field cannot be filled, that is an open question to ask, not a blank to leave.
+Write the file with exactly these sections. Write all dates as YYYY-MM-DD. Fill every field, except in sections deferred by quick mode; if a field cannot be filled, that is an open question to ask, not a blank to leave.
 
 ````markdown
 # Ontology: <project name>
 
-Status: signed off <date> | Version: <n>
+Status: signed off <YYYY-MM-DD> | Version: <n>
 
 ## Area map
 The at-a-glance view. One titled box per area, the pieces inside it, and only the main connections between areas.
@@ -187,16 +194,30 @@ Checks before writing the file:
 - Every node has a unique ID, a type from the vocabulary, exactly one area, one responsibility and a path.
 - Every relationship points at IDs that exist in the Nodes table.
 - Every node appears in at least one relationship. An unconnected node is a question for the user.
-- Every Entity has a row in Domain links.
+- Every Entity has a row in Domain links (not checked while Domain links is deferred).
 - Every area in the map has a row in the area table and at least one node.
 - No open questions remain.
+
+### Validation summary
+
+Before asking for sign-off, count from the draft itself and show the user:
+
+```
+Nodes: <n>
+Relationships: <n>
+Orphaned nodes: <n> (<IDs>)
+Relationships pointing at missing IDs: <n> (<rows>)
+Entities without domain links: <n> (<IDs>), or "deferred"
+```
+
+Resolve every orphan, missing ID and unlinked entity with the user, then show the summary again.
 
 ## Scaffolding
 
 After `ONTOLOGY.md` is written:
 
 - Create every folder named in the Path column.
-- In each, create one placeholder file appropriate to the stack (for example `README.md`, or the module's entry file) containing only a header comment. No implementation code.
+- In each folder that has no code yet, create one placeholder file appropriate to the stack (for example `README.md`, or the module's entry file) containing only a header comment. No implementation code.
 - The header comment names the ontology ID, type, area and responsibility, and uses a `NOTE:` line in the language's comment syntax, because Graphify turns `NOTE:` and `WHY:` comments into graph nodes linked to the code:
 
 ```
@@ -204,6 +225,7 @@ After `ONTOLOGY.md` is written:
 ```
 
 - Use the exact names from the spec for folders and identifiers.
+- Do not add a placeholder to a folder that already has code. Ask whether that node's Status is `in progress` or `built`, and list the skipped folders when you finish.
 - If the repo already has files, do not overwrite them. Show the user what would conflict and ask.
 
 ## CLAUDE.md rule
@@ -226,9 +248,10 @@ Append this block to `CLAUDE.md` at the repo root (create the file if it does no
 **Changes**
 5. Do not add, rename, move or remove an architectural piece (anything that would be a row in "Nodes" or "Relationships") or an area until `ONTOLOGY.md` has been changed first.
 6. Changing `ONTOLOGY.md` requires the user's approval. Run the ontology skill in amendment mode: ask about the change one question at a time, never guess, then update the spec, the area map and the change log.
-7. Use only the types and relationship verbs in the "Vocabulary" section. New ones need the user's approval and go under Extensions.
-8. Names in code must match the Name column exactly.
-9. After an approved change, update the placeholder or code to match, set the node's Status, and refresh the graph with `graphify update .` if Graphify is set up.
+7. A section marked Deferred is unknown. If a task depends on it, ask the user; do not assume.
+8. Use only the types and relationship verbs in the "Vocabulary" section. New ones need the user's approval and go under Extensions.
+9. Names in code must match the Name column exactly.
+10. After an approved change, update the placeholder or code to match, set the node's Status, and refresh the graph with `graphify update .` if Graphify is set up.
 
 If the code and `ONTOLOGY.md` ever disagree, stop and tell the user. Do not silently pick one.
 ```
@@ -237,12 +260,12 @@ If the code and `ONTOLOGY.md` ever disagree, stop and tell the user. Do not sile
 
 Check whether Graphify is available (`graphify --help`). Commands change between versions, so trust the installed version's help over this file.
 
-- If it is not installed, tell the user and ask before installing. The usual steps are `uv tool install graphifyy`, then `graphify install --project` in the repo (add `--strict` if the user wants graph use enforced by hooks).
+- If it is not installed, tell the user and ask before installing. The package name is `graphifyy`, with a double y on purpose; other `graphify*` packages on PyPI are not affiliated, so do not "correct" it. The command is `graphify`. The usual steps are `uv tool install graphifyy==0.9.134` (the version whose command list was checked), then `graphify install --project` in the repo (add `--strict` if the user wants graph use enforced by hooks).
 - A graph of an empty scaffold is of little use. Tell the user to build it once real code exists by running `/graphify .` in Claude Code, and offer `graphify hook install` so it rebuilds on commit.
-- **Make the graph readable for the user.** Graphify groups nodes into communities and gives each a label, shown in `graph.html`. After a graph is built, compare the communities with the areas in `ONTOLOGY.md` and name each community with the matching area title, using the installed version's labeling command (see `graphify label --help`). If a community does not line up with any area, or one area is split across several, tell the user: that is either a naming mismatch to fix or a sign the code has drifted from the ontology.
+- **Make the graph readable for the user.** Graphify groups nodes into communities and gives each a label, shown in `graph.html`. After a graph is built, compare the communities with the areas in `ONTOLOGY.md` and name each community with the matching area title, using the installed version's labeling command (see `graphify --help`). If a community does not line up with any area, or one area is split across several, tell the user: that is either a naming mismatch to fix or a sign the code has drifted from the ontology.
 - Do not promise how labels appear on the graph canvas; check `graph.html` in the installed version. The area map in `ONTOLOGY.md` is the guaranteed at-a-glance view.
 - Do not run installs, hooks or builds without the user's yes.
 
 ## Finish
 
-Tell the user, briefly: where `ONTOLOGY.md` is, the areas by title, how many nodes and relationships it holds, what was scaffolded, that the rule is in `CLAUDE.md`, any extensions they approved, and the Graphify step that is still theirs to run. Do not recap the interview.
+Tell the user, briefly: where `ONTOLOGY.md` is, the areas by title, how many nodes and relationships it holds, any sections deferred, what was scaffolded and which folders were skipped, that the rule is in `CLAUDE.md`, any extensions they approved, and the Graphify step that is still theirs to run. Do not recap the interview.
